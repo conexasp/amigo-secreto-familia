@@ -85,9 +85,11 @@ function doGet() {
     const presente = getCell(row, idx.presente);
     const link = getCell(row, idx.link);
 
-    if (!pessoa || (!presente && !link)) continue;
-
+    if (!pessoa) continue;
+    // Participante sem presente ainda aparece na lista, com o aviso de "nenhuma sugestão".
     peopleSet.add(pessoa);
+    if (!presente && !link) continue;
+
     items.push({
       pessoa,
       presente: presente || 'Sugestão de presente',
