@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto da Família</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="hero-badge">🎁 Amigo Secreto da Família</span>
+      <h1>Lista de Presentes</h1>
+      <p>Escolha quem você tirou para ver apenas as sugestões, tamanhos, cores e links dessa pessoa.</p>
+    </header>
+
+    <section class="selector-card" aria-label="Selecionar participante">
+      <label for="person-select" class="selector-label">Quem você tirou?</label>
+      <div class="select-wrapper">
+        <select id="person-select" disabled>
+          <option value="">Carregando participantes...</option>
+        </select>
+      </div>
+      <div id="status-message" class="status-message" role="status"></div>
+    </section>
+
+    <section id="results-section" class="results-section" hidden>
+      <div class="results-header">
+        <h2 id="selected-person-name"></h2>
+        <span id="items-count" class="items-count"></span>
+      </div>
+      <div id="gift-list" class="gift-list"></div>
+    </section>
+
+    <section class="selector-card form-card" aria-labelledby="form-title">
+      <h2 id="form-title" class="form-title">Cadastrar um presente</h2>
+      <p class="form-hint">Coloque o seu nome e o que você gostaria de ganhar. Pode cadastrar mais de um.</p>
+      <form id="gift-form" novalidate>
+        <label for="f-pessoa">Seu nome *</label>
+        <input id="f-pessoa" name="pessoa" list="people-list" maxlength="60" required autocomplete="name" />
+        <datalist id="people-list"></datalist>
+
+        <label for="f-presente">Presente *</label>
+        <input id="f-presente" name="presente" maxlength="120" placeholder="Ex.: Camiseta do Corinthians" />
+
+        <div class="form-row">
+          <div>
+            <label for="f-tamanho">Tamanho</label>
+            <input id="f-tamanho" name="tamanho" maxlength="30" placeholder="Ex.: M, 40" />
+          </div>
+          <div>
+            <label for="f-cor">Cor</label>
+            <input id="f-cor" name="cor" maxlength="40" placeholder="Ex.: preta" />
+          </div>
+        </div>
+
+        <label for="f-link">Link (opcional)</label>
+        <input id="f-link" name="link" type="url" maxlength="500" placeholder="https://..." />
+
+        <label for="f-descricao">Observação (opcional)</label>
+        <textarea id="f-descricao" name="descricao" maxlength="500" rows="3" placeholder="Qualquer detalhe que ajude quem vai comprar"></textarea>
+
+        <button type="submit" id="f-enviar" class="btn-link">Salvar presente</button>
+        <div id="form-status" class="status-message" role="status"></div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Atualizado automaticamente pela planilha do grupo.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
