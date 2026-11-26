@@ -11,7 +11,7 @@ const giftListEl = document.getElementById('gift-list');
 const formEl = document.getElementById('gift-form');
 const formStatusEl = document.getElementById('form-status');
 const submitBtn = document.getElementById('f-enviar');
-const peopleListEl = document.getElementById('people-list');
+const formPessoaEl = document.getElementById('f-pessoa');
 
 let allItems = [];
 
@@ -38,18 +38,26 @@ async function init() {
     const people = Array.isArray(data.people) ? data.people : [];
 
     populateSelect(people);
-    peopleListEl.innerHTML = '';
-    people.forEach((person) => {
-      const option = document.createElement('option');
-      option.value = person;
-      peopleListEl.appendChild(option);
-    });
+    fillFormPeople(people);
     setStatus(`${people.length} participantes carregados.`);
   } catch (err) {
     console.error(err);
     selectEl.innerHTML = '<option value="">Erro ao carregar</option>';
     setStatus('Não foi possível carregar as sugestões. Tente recarregar a página.', true);
   }
+}
+
+function fillFormPeople(people) {
+  const current = formPessoaEl.value;
+  formPessoaEl.innerHTML = '<option value="">-- Escolha o seu nome --</option>';
+  people.forEach((person) => {
+    const option = document.createElement('option');
+    option.value = person;
+    option.textContent = person;
+    formPessoaEl.appendChild(option);
+  });
+  formPessoaEl.disabled = false;
+  if (people.includes(current)) formPessoaEl.value = current;
 }
 
 function populateSelect(people) {
@@ -176,7 +184,7 @@ formEl.addEventListener('submit', async (event) => {
   const data = Object.fromEntries(new FormData(formEl));
   Object.keys(data).forEach((k) => (data[k] = String(data[k]).trim()));
 
-  if (!data.pessoa) return setFormStatus('Escreva o seu nome.', true);
+  if (!data.pessoa) return setFormStatus('Escolha o seu nome na lista.', true);
   if (!data.presente && !data.link) return setFormStatus('Escreva o presente ou cole um link.', true);
   if (data.link && !/^https?:\/\//i.test(data.link)) {
     return setFormStatus('O link precisa começar com http:// ou https://.', true);

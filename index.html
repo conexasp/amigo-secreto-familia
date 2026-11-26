@@ -40,8 +40,11 @@
       <p class="form-hint">Coloque o seu nome e o que você gostaria de ganhar. Pode cadastrar mais de um.</p>
       <form id="gift-form" novalidate>
         <label for="f-pessoa">Seu nome *</label>
-        <input id="f-pessoa" name="pessoa" list="people-list" maxlength="60" required autocomplete="name" />
-        <datalist id="people-list"></datalist>
+        <div class="select-wrapper">
+          <select id="f-pessoa" name="pessoa" required disabled>
+            <option value="">Carregando participantes...</option>
+          </select>
+        </div>
 
         <label for="f-presente">Presente *</label>
         <input id="f-presente" name="presente" maxlength="120" placeholder="Ex.: Camiseta do Corinthians" />
