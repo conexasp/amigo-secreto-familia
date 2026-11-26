@@ -1,5 +1,5 @@
 // Cole aqui a URL do App da Web gerada no Google Apps Script:
-const APPS_SCRIPT_URL = '';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw5w6jA-hTgCxJl6FwS952Pgp6A-cUL41gLldLWdTL2VYqMCzTKT2uxjkgNLpx1pOYBgA/exec';
 
 const selectEl = document.getElementById('person-select');
 const statusEl = document.getElementById('status-message');
