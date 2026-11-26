@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amigo Secreto da Família</title>
+  <title>Fim de ano da família</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <main class="container">
     <header class="hero">
-      <span class="hero-badge">🎁 Amigo Secreto da Família</span>
-      <h1>Lista de Presentes</h1>
-      <p>Escolha quem você tirou para ver apenas as sugestões, tamanhos, cores e links dessa pessoa.</p>
+      <span class="hero-badge">🎄 Fim de ano da família</span>
+      <h1>Amigo Secreto e Refeições</h1>
     </header>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do site">
+      <button type="button" role="tab" id="tab-presentes" aria-controls="painel-presentes" aria-selected="true">🎁 Presentes</button>
+      <button type="button" role="tab" id="tab-refeicoes" aria-controls="painel-refeicoes" aria-selected="false">🍖 Refeições</button>
+    </nav>
+
+    <div id="painel-presentes" role="tabpanel" aria-labelledby="tab-presentes">
+    <p class="panel-intro">Escolha quem você tirou para ver apenas as sugestões, tamanhos, cores e links dessa pessoa.</p>
 
     <section class="selector-card" aria-label="Selecionar participante">
       <label for="person-select" class="selector-label">Quem você tirou?</label>
@@ -70,13 +77,73 @@
         <div id="form-status" class="status-message" role="status"></div>
       </form>
     </section>
+    </div>
+
+    <div id="painel-refeicoes" role="tabpanel" aria-labelledby="tab-refeicoes" hidden>
+      <p class="panel-intro">Quem organiza as refeições em cada dia e o que cada um leva.</p>
+
+      <h2 class="section-title">Grupos por dia</h2>
+      <div class="gift-list">
+        <article class="gift-card day-card">
+          <div class="gift-top"><h3 class="gift-title">Quarta, 23/12</h3></div>
+          <ul class="group-list"><li>André e Paula</li><li>Bruno e Aline</li></ul>
+        </article>
+        <article class="gift-card day-card">
+          <div class="gift-top"><h3 class="gift-title">Quinta, 24/12</h3></div>
+          <ul class="group-list"><li>Mãe e Fátima</li><li>Adeline e Camila</li></ul>
+        </article>
+        <article class="gift-card day-card day-free">
+          <div class="gift-top"><h3 class="gift-title">Sexta, 25/12 · Natal</h3><span class="gift-number">Livre</span></div>
+          <p class="gift-desc">Dia do sorobô da ceia.</p>
+        </article>
+        <article class="gift-card day-card">
+          <div class="gift-top"><h3 class="gift-title">Sábado, 26/12</h3></div>
+          <ul class="group-list"><li>Lou e Pipoca</li><li>Tt e tio</li></ul>
+        </article>
+        <article class="gift-card day-card">
+          <div class="gift-top"><h3 class="gift-title">Domingo, 27/12</h3></div>
+          <p class="gift-desc">Café da manhã. Quem organiza ainda não foi definido.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Lista de mantimentos</h2>
+      <article class="gift-card">
+        <ul class="supply-list">
+          <li><strong>2 kg de carne por pessoa:</strong> 1 kg de carne e o outro de sua preferência</li>
+          <li><strong>1 refrigerante de 2 L</strong> por pessoa</li>
+          <li>Arroz</li>
+          <li>Ingredientes de vinagrete (para o seu dia)</li>
+          <li>Sal grosso</li>
+          <li>Carvão</li>
+          <li>Acendedor de churrasqueira</li>
+          <li>Papel higiênico</li>
+          <li>Detergente</li>
+          <li>Alho</li>
+          <li>Cebola</li>
+          <li>Papel toalha</li>
+          <li>Pratos e copos descartáveis (por família)</li>
+        </ul>
+      </article>
+
+      <h2 class="section-title">Café da manhã</h2>
+      <article class="gift-card">
+        <ul class="supply-list">
+          <li>Leite</li>
+          <li>Ovos</li>
+          <li>Pão de forma</li>
+          <li>Requeijão ou manteiga/margarina</li>
+          <li>Pó de café</li>
+          <li>Frios</li>
+        </ul>
+      </article>
+    </div>
 
     <footer class="footer">
-      <p>Atualizado automaticamente pela planilha do grupo.</p>
+      <p>Os presentes são atualizados automaticamente pela planilha do grupo.</p>
     </footer>
   </main>
 
   <!-- Ao mudar app.js ou style.css, suba o ?v= aqui e no style: o GitHub Pages guarda cache por 10 min e página nova com script velho quebra. -->
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

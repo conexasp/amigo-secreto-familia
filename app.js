@@ -217,3 +217,20 @@ function setFormStatus(message, isError = false, isOk = false) {
 }
 
 init();
+
+// Abas: o endereço com #refeicoes abre direto na aba de refeições.
+const tabs = document.querySelectorAll('[role="tab"]');
+function showTab(id) {
+  tabs.forEach((tab) => {
+    const active = tab.id === id;
+    tab.setAttribute('aria-selected', String(active));
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+}
+tabs.forEach((tab) =>
+  tab.addEventListener('click', () => {
+    showTab(tab.id);
+    history.replaceState(null, '', tab.id === 'tab-refeicoes' ? '#refeicoes' : '#');
+  })
+);
+if (location.hash === '#refeicoes') showTab('tab-refeicoes');
